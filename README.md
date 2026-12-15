@@ -1,5 +1,7 @@
 # Wish Hardware
 
+[![tests](https://github.com/qaq1986/wish-hardware/actions/workflows/tests.yml/badge.svg)](https://github.com/qaq1986/wish-hardware/actions)
+
 **许愿式硬件开发 Agent Skill：一句话 → 可测需求 → 方案/选型 → 嘉立创EDA .eprj3 → 证据。**
 
 ## 是什么
