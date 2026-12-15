@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "slug": "usb-555-breathing-light",
+  "wish": "我想做一个 USB 5V 供电的 555 呼吸灯板，板子 ≤ 30×30 mm，带电源指示灯。",
+  "created_at": "2026-12-15T11:17:13+00:00",
+  "updated_at": "2026-12-15T11:17:14+00:00",
+  "stage": "intake",
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "USB-C 只接受 5V 供电，带输入保护，接 5V 后可上电",
+      "acceptance": "USB-C 接 5V/1A 电源，VBUS 4.75–5.25V；反接/短路故障不会损坏板上器件（按保护方案核查）",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "statement": "555 产生约 0.5–2Hz 的 LED 呼吸变化",
+      "acceptance": "上电观察至少 3 个周期，LED 从暗到亮再到暗平滑变化；示波器测周期 0.5–2s",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "statement": "有电源指示灯，5V 时亮",
+      "acceptance": "接入 5V 时指示灯可见；拔掉 USB-C 时熄灭",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "statement": "板框 ≤ 30×30 mm，2 层 PCB",
+      "acceptance": "PCB/Gerber 测量板框 ≤ 30×30 mm，2 层",
+      "priority": "must"
+    }
+  ],
+  "locks": [
+    "输入只用 USB 5V，不做市电",
+    "板框 ≤ 30×30 mm",
+    "只用通用可查数据手册的器件；未知料号标为待确认"
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "555 无稳态 + RC 低通 + IRLZ44N 低边驱动 LED（计划，待验证）",
+      "at": "2026-12-15T11:17:14+00:00"
+    },
+    {
+      "id": "D2",
+      "text": "先做无 MCU 的固定功能版本，不做调光/无线/外壳",
+      "at": "2026-12-15T11:17:14+00:00"
+    }
+  ],
+  "changes": [],
+  "last_verification": null
+}

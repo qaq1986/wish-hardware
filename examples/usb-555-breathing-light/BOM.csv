@@ -1,0 +1,19 @@
+ref,use,part,package,qty,key_spec,source,status
+U1,555 astable timer,NE555P, DIP-8,1,">=4.5V; timing capacitor 10uF",TI NE555 datasheet,待确认
+J1,USB-C 5V sink receptacle,"USB-C 16P / power-only equivalent",SMD,1,"5V; CC1/CC2 5.1k",供应商规格书,待确认
+F1,VBUS resettable fuse,PTC 500mA,0805/through-hole,1,5V hold current 0.5A,供应商规格书,待确认
+R1,RA timing resistor,1k 1%,0603,1,1%,数据手册/常规,待确认
+R2,RB timing resistor,100k 1%,0603,1,1%,数据手册/常规,待确认
+R3,CC1 pull-down,5.1k 1%,0603,1,5.1k,USB-C 规范/常规,待确认
+R4,CC2 pull-down,5.1k 1%,0603,1,5.1k,USB-C 规范/常规,待确认
+R5,RC low-pass series,10k 1%,0603,1,10k,数据手册/常规,待确认
+R6,LED1 current limiting,220 ohm 5%,0603,1,220Ω,数据手册/常规,待确认
+R7,power LED limiting,1k 5%,0603,1,1k,数据手册/常规,待确认
+C1,555 timing capacitor,10uF 16V electrolytic,radial 5mm,1,10uF 16V,数据手册/常规,待确认
+C2,555 decoupling,100nF X7R,0603,1,X7R 16V+,数据手册/常规,待确认
+C3,RC low-pass capacitor,47uF 10V electrolytic,radial 5mm,1,47uF,数据手册/常规,待确认
+C4,bulk input capacitor,10uF 16V,radial/0603,1,10uF,数据手册/常规,待确认
+C5,555 control pin capacitor,10nF,0603,1,10nF,数据手册/常规,待确认
+LED1,breathing indicator,red LED,5mm THT or 0603,1,Vf≈1.9V 5–15mA,LED 规格书,待确认
+LED2,power indicator,red/green LED,5mm THT or 0603,1,Vf≈1.9V,LED 规格书,待确认
+TV1,optional VBUS TVS,5.1V unidirectional TVS,0603,1,待确认,供应商规格书,待确认
