@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "slug": "led-indicator-5v",
+  "wish": "我想做一个 5V 供电的红色 LED 指示灯模块：2P 2.54mm 排针输入，1kΩ 限流电阻，0603 红色 LED。",
+  "created_at": "2026-12-15T11:36:07+00:00",
+  "updated_at": "2026-12-15T11:37:06+00:00",
+  "stage": "verify-passed",
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "J1 为 2P 2.54mm 排针电源输入：pin1=5V，pin2=GND",
+      "acceptance": "网表：J1.1 与 R1.1 同属 VIN_5V；J1.2 与 LED1.2 同属 GND；SCH_Drc.check(strict=true) 通过",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "statement": "VIN_5V → R1(1kΩ) → LED1 阳极；LED1 阴极 → GND",
+      "acceptance": "网表：R1.1=VIN_5V, R1.2=LED_A; LED1.1=LED_A, LED1.2=GND",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "statement": "5V 供电时红色 0603 LED1 点亮，电流约 2.6–3.2mA",
+      "acceptance": "实物 5V 实测 LED 可见、串表电流 2–4mA（未实测，仅计算）",
+      "priority": "must"
+    }
+  ],
+  "locks": [
+    "只用 5V 输入；输入接口 2P 2.54mm 排针，pin1=5V pin2=GND",
+    "R1=1kΩ 0603，LED1=红色 0603",
+    "无 MCU、无固件；本版不做反接保护"
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "text": "J1 = KH-2.54FH90-1X2P-H8.5 (C2932679)，2P 2.54mm 弯插母座",
+      "at": "2026-12-15T11:36:08+00:00"
+    },
+    {
+      "id": "D2",
+      "text": "R1 = 0603WAF1001T5E (C21190) 1kΩ ±1% 0603，100mW",
+      "at": "2026-12-15T11:36:08+00:00"
+    },
+    {
+      "id": "D3",
+      "text": "LED1 = KT-0603R (C2286) 红色 0603，Vf 1.8–2.4V",
+      "at": "2026-12-15T11:36:08+00:00"
+    }
+  ],
+  "changes": [],
+  "last_verification": {
+    "at": "2026-12-15T11:37:06+00:00",
+    "project": "C:\\Users\\pc\\Desktop\\文档\\wish-hardware\\examples\\led-indicator-5v\\hardware\\led-indicator-5v.eprj3",
+    "error": 0,
+    "warning": 0,
+    "official_checked": true,
+    "official_error": 0,
+    "official_warning": 3,
+    "report": "evidence/eprj-doctor.json"
+  }
+}

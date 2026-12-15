@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "tool": "eprj-doctor",
+  "tool_version": "0.1.0",
+  "generated_at": "2026-12-15T11:37:03+00:00",
+  "project": "led-indicator-5v",
+  "root": "C:\\Users\\pc\\Desktop\\文档\\wish-hardware\\examples\\led-indicator-5v\\hardware\\led-indicator-5v.eprj3",
+  "stats": {
+    "files": 2,
+    "documents": 16,
+    "doc_types": {
+      "PCB": 1,
+      "SYMBOL": 5,
+      "FOOTPRINT": 3,
+      "DEVICE": 5,
+      "BLOB": 1,
+      "SCH_PAGE": 1
+    },
+    "schematic_components": 4,
+    "wire_groups": 3,
+    "wire_segments": 9
+  },
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "findings": [],
+  "official_validation": {
+    "available": true,
+    "cli": "C:\\Program Files\\lceda-pro\\lceda-pro.EXE",
+    "files": 2,
+    "lenient": false,
+    "summary": {
+      "error": 0,
+      "warning": 3,
+      "info": 2
+    },
+    "by_code": {
+      "COMPANION_MISSING": 2,
+      "REF_UNVERIFIABLE": 2,
+      "RAW_NEWLINE_OR_GLUED": 1
+    },
+    "files_with_problems": {
+      "pcb/PCB1.epcb2": 1,
+      "sch/Schematic1/P1.esch2": 2
+    },
+    "problems": [
+      {
+        "severity": "warning",
+        "code": "COMPANION_MISSING",
+        "message": "PCB 文档段缺少 CANVAS",
+        "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+        "docIndex": 0,
+        "docUuid": "b2a19fd3439afb75",
+        "docType": "PCB",
+        "file": "pcb/PCB1.epcb2",
+        "line": 0
+      },
+      {
+        "severity": "warning",
+        "code": "COMPANION_MISSING",
+        "message": "SCH_PAGE 文档段缺少 CANVAS",
+        "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+        "docIndex": 14,
+        "docUuid": "c2d369e06cddaaed",
+        "docType": "SCH_PAGE",
+        "file": "sch/Schematic1/P1.esch2",
+        "line": 0
+      },
+      {
+        "severity": "warning",
+        "code": "RAW_NEWLINE_OR_GLUED",
+        "message": "检测到 1 处「不是记录终止符」的换行",
+        "hint": "载荷里的真实换行必须转义为 \\n；外部写者漏写行尾 \"|\" 会把两条记录粘在一起（解析端会校验式拆分）。",
+        "file": "sch/Schematic1/P1.esch2",
+        "line": 0
+      },
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.board=\"422adc2052c3ed79\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "board",
+        "value": "422adc2052c3ed79",
+        "docIndex": 0,
+        "docUuid": "b2a19fd3439afb75",
+        "docType": "PCB",
+        "recordIndex": 1,
+        "fileLine": 2,
+        "offset": 191,
+        "type": "META",
+        "id": "META",
+        "file": "pcb/PCB1.epcb2",
+        "line": 2
+      },
+      {
+        "severity": "info",
+        "code": "REF_UNVERIFIABLE",
+        "message": "META.schematic=\"29ad298743ff4248\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+        "field": "schematic",
+        "value": "29ad298743ff4248",
+        "docIndex": 14,
+        "docUuid": "c2d369e06cddaaed",
+        "docType": "SCH_PAGE",
+        "recordIndex": 384,
+        "fileLine": 385,
+        "offset": 193954,
+        "type": "META",
+        "id": "META",
+        "file": "sch/Schematic1/P1.esch2",
+        "line": 385
+      }
+    ]
+  }
+}

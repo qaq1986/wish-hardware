@@ -118,4 +118,5 @@ python <skill-dir>/scripts/wishctl.py status <dir>
 - `references/build-with-easyeda.md` — 用 easyeda-cli 建/改工程与验证的流程。
 - `references/verification-and-handoff.md` — 验证、证据、报告的格式。
 - `references/incremental-change.md` — 原工程增量改版。
-- `examples/usb-555-breathing-light/` — 从一句愿望到需求/方案的 worked example（演示，不代表已完整打样）。
+- `examples/led-indicator-5v/` — 端到端最小验证例：一句愿望 → 3 条 R# → 用 EasyEDA CLI 建可编辑 `.eprj3` → 网表回读 + SCH_Drc true → EPRJ Doctor 0 findings → 官方 format.validate 0 error / 3 warning。只到原理图，未打样/未实测，PCB 仍为空。
+- `examples/usb-555-breathing-light/` — 概念实例：一句愿望 → 需求/方案/BOM 草案（尚未建 `.eprj3`）。

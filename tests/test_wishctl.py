@@ -80,6 +80,8 @@ class WishctlTests(unittest.TestCase):
         self.assertEqual(s["stage"], "verify-passed")
         self.assertTrue((root / "evidence" / "eprj-doctor.json").exists())
         self.assertTrue((root / "evidence" / "eprj-doctor.md").exists())
+        self.assertFalse(s["last_verification"]["official_checked"])
+        self.assertIsNone(s["last_verification"]["official_error"])
 
 
 if __name__ == "__main__":

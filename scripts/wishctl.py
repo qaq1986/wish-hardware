@@ -271,14 +271,16 @@ def cmd_verify(args: argparse.Namespace) -> int:
     with open(root / "evidence" / "commands.log", "a", encoding="utf-8") as fh:
         fh.write(f"{now()}\t{' '.join(argv)}\n")
     summary = report.get("summary", {})
-    off = report.get("official_validation", {}).get("summary", {})
+    off_obj = report.get("official_validation")
+    off = off_obj.get("summary", {}) if isinstance(off_obj, dict) else {}
     s["last_verification"] = {
         "at": now(),
         "project": str(project),
         "error": summary.get("error", 0),
         "warning": summary.get("warning", 0),
-        "official_error": off.get("error", 0),
-        "official_warning": off.get("warning", 0),
+        "official_checked": bool(off_obj),
+        "official_error": off.get("error") if off_obj else None,
+        "official_warning": off.get("warning") if off_obj else None,
         "report": "evidence/eprj-doctor.json",
     }
     if summary.get("error", 0) == 0 and not off.get("error", 0):

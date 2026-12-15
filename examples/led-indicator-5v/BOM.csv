@@ -1,0 +1,4 @@
+ref,use,part,package,qty,key_spec,source,status
+R1,LED 限流,0603WAF1001T5E (C21190),R0603,1,1kΩ ±1% 100mW,LCSC C21190 · https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html,库中可查
+LED1,红色指示灯,KT-0603R (C2286),LED-SMD_L1.6-W0.8-R-RD,1,红色 0603 Vf 1.8–2.4V 20mA,LCSC C2286 · https://item.szlcsc.com/datasheet/KT-0603R/2659.html,库中可查
+J1,5V 输入 2P 2.54mm 排针,KH-2.54FH90-1X2P-H8.5 (C2932679),HDR-TH_2P-P2.54-H-F-W10.0-N,1,1x2P 2.54mm 弯插母座 3A,LCSC C2932679（EasyEDA library）,库中可查
