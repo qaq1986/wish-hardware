@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a short, reproducible demo video for Wish Hardware v0.2.
+"""Build a short, reproducible demo video for Wish Hardware v0.3.
 
 Everything shown is based on the real example under examples/led-indicator-5v:
 the schematic screenshot, the EPRJ Doctor summary, and the official format.validate
@@ -62,7 +62,7 @@ def bg():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, 8), fill=CYAN)
-    d.text((60, 28), "WISH HARDWARE  ·  v0.2", font=fnt(20, True), fill=CYAN)
+    d.text((60, 28), "WISH HARDWARE  ·  v0.3", font=fnt(20, True), fill=CYAN)
     return img, d
 
 
@@ -80,7 +80,7 @@ def slide1():
     d.text((64, 322), "许愿式硬件开发 Agent Skill", font=fnt(46, True), fill=CYAN)
     d.text((64, 410), "一句话  →  可测需求  →  方案/选型  →  .eprj3  →  证据", font=fnt(32), fill=FG)
     d.line((64, 500, 1200, 500), fill=LINE, width=2)
-    d.text((64, 532), "v0.2 端到端最小验证例  ·  led-indicator-5v", font=fnt(30), fill=MUTED)
+    d.text((64, 532), "v0.3 端到端最小验证例  ·  led-indicator-5v", font=fnt(30), fill=MUTED)
     footer(d)
     return img, 2.8
 
@@ -96,7 +96,7 @@ def slide2():
         d.text((92, y), line, font=fnt(36), fill=FG)
         y += 58
     d.text((64, 440), "不靠追问一堆问题：缺的信息写成显式假设 + Locks", font=fnt(32), fill=AMBER)
-    d.text((64, 500), "假设：pin1=5V / pin2=GND · 无 MCU · 无防反接 · 先做原理图最小验证", font=fnt(25), fill=MUTED)
+    d.text((64, 500), "假设：pin1=5V / pin2=GND · 无 MCU · 无防反接 · 2 层 PCB 最小验证", font=fnt(25), fill=MUTED)
     footer(d)
     return img, 4.0
 
@@ -108,23 +108,24 @@ def slide3():
         ("R1", "J1 2P 2.54mm 输入：pin1=5V，pin2=GND"),
         ("R2", "5V → R1 1kΩ → LED1 阳极 → 阴极 GND"),
         ("R3", "5V 点亮红色 0603 LED，约 2.6–3.2mA"),
+        ("R4", "PCB 完成：板框 1040×480mil · 5 段走线 · DRC=true"),
     ]
-    y = 178
+    y = 170
     for rid, txt in rows:
-        d.rounded_rectangle((60, y, 1220, y + 100), radius=14, fill=CARD, outline=LINE, width=1)
-        d.text((86, y + 24), rid, font=fnt(36, True), fill=CYAN)
-        d.text((178, y + 28), txt, font=fnt(30), fill=FG)
-        y += 116
-    d.text((64, 544), "验收：网表回读 + SCH_Drc.check(strict=true) → true", font=fnt(25), fill=GREEN)
-    d.text((64, 592), "R3 的实测项『5V 点亮 / 2–4mA』尚未验证 —— 只写「未测」", font=fnt(25), fill=AMBER)
-    d.text((64, 640), "Locks：5V only · 2P 2.54 · 1kΩ 0603 · 红 LED 0603 · 无 MCU", font=fnt(22), fill=MUTED)
+        d.rounded_rectangle((60, y, 1220, y + 84), radius=14, fill=CARD, outline=LINE, width=1)
+        d.text((86, y + 17), rid, font=fnt(34, True), fill=CYAN)
+        d.text((178, y + 21), txt, font=fnt(27), fill=FG)
+        y += 94
+    d.text((64, 548), "验收：网表回读 + SCH_Drc / PCB_Drc strict=true → true；ratlines=0", font=fnt(24), fill=GREEN)
+    d.text((64, 590), "R3 的实测项『5V 点亮 / 2–4mA』尚未验证 —— 只写「未测」", font=fnt(24), fill=AMBER)
+    d.text((64, 632), "Locks：5V only · 2P 2.54 · 1kΩ 0603 · 红 LED 0603 · 无 MCU", font=fnt(22), fill=MUTED)
     footer(d)
     return img, 5.0
 
 
 def slide4():
     img, d = bg()
-    title(d, "③ 用 EasyEDA CLI / Source API 建 .eprj3", y=68, size=44)
+    title(d, "③ EasyEDA CLI：原理图 → PCB（Source API）", y=68, size=44)
     # schematic crop: real screenshot from the example
     sp = EX / "screenshots" / "schematic-circuit.png"
     if sp.exists():
@@ -133,20 +134,19 @@ def slide4():
         img.paste(s, (60, 145))
     d.rounded_rectangle((860, 150, 1220, 470), radius=16, fill=CARD, outline=LINE, width=2)
     lines = [
-        ("3 个器件", CYAN),
-        ("R1  C21190  1kΩ", FG),
-        ("LED1  C2286  红 0603", FG),
-        ("J1  C2932679  2P 2.54", FG),
+        ("3 器件：R1 · LED1 · J1", FG),
+        ("3 网络：VIN_5V · LED_A · GND", FG),
         ("", FG),
-        ("3 条网络", CYAN),
-        ("VIN_5V / LED_A / GND", FG),
+        ("PCB：1040×480 mil", CYAN),
+        ("5 段走线（20 mil）", FG),
+        ("PCB DRC=true · ratlines=0", GREEN),
     ]
     yy = 170
     for text, color in lines:
-        d.text((884, yy), text, font=fnt(24, text == "3 个器件" or text == "3 条网络"), fill=color)
-        yy += 40 if text else 18
-    d.text((64, 590), "sch_SourcePrimitiveComponent.add  ×3     sch_SourcePrimitiveWire.add  ×3", font=fnt(23), fill=MUTED)
-    d.text((64, 630), "lceda-pro open --path 重新打开 → 网表回读 → SCH_Drc strict = true", font=fnt(25), fill=GREEN)
+        d.text((884, yy), text, font=fnt(24, text.startswith("PCB")), fill=color)
+        yy += 46 if text else 18
+    d.text((64, 582), "原理图：Component.add×3 · Wire.add×3  →  PCB: importChanges · Line×5 · Polyline×1", font=fnt(21), fill=MUTED)
+    d.text((64, 622), "open --path 重新打开 → 网表回读 → SCH/PCB DRC true → ratlines 0", font=fnt(24), fill=GREEN)
     footer(d)
     return img, 7.0
 
@@ -156,8 +156,8 @@ def slide5():
     title(d, "④ 两层验证：真实工具，真实结果")
     cards = [
         (60, "EPRJ Doctor", "0 error / 0 warning", GREEN, "10 条结构规则 · findings=[]"),
-        (455, "官方 format.validate", "0 error / 3 warning", AMBER, "value.ok:true · 3 个非阻塞 warning"),
-        (850, "EasyEDA 回读", "DRC strict = true", CYAN, "3 器件 · 3 网络，和写入时一致"),
+        (455, "官方 format.validate", "0 error / 0 warning", GREEN, "strict · value.ok:true · 2 info"),
+        (850, "EasyEDA 回读", "DRC true · ratlines 0", CYAN, "3 器件 · 3 网络，和写入时一致"),
     ]
     for x, h1, h2, color, note in cards:
         d.rounded_rectangle((x, 180, x + 370, 430), radius=16, fill=CARD, outline=LINE, width=2)
@@ -175,9 +175,9 @@ def slide6():
     title(d, "诚实边界 — 这些还没做")
     items = [
         "未打样、未实测亮度/电流（R3 仍然标『未验证』）",
-        "未做 PCB 布局/走线、Gerber、3D、外壳；PCB1 仍是空文档",
-        "未做反接 / ESD / 过压保护",
-        "官方 3 个 warning：CANVAS 默认段 ×2、BLOB 段内换行 ×1",
+        "未做 3D、外壳、热/EMC、反接 / ESD / 过压保护",
+        "PCB 只有顶层走线，测试点覆盖 0%",
+        "官方校验 0 error / 0 warning；2 info 是跨文档引用提示",
     ]
     y = 190
     for it in items:
@@ -185,7 +185,7 @@ def slide6():
         d.text((128, y + 2), it, font=fnt(29), fill=FG)
         y += 82
     d.rounded_rectangle((60, 540, 1220, 650), radius=14, fill="#231f14", outline="#6a5a25", width=2)
-    d.text((84, 563), "下一步：打样 → 5V 实测（串表 2–4mA）→ 真实验收 → 再进入增量改版流程", font=fnt(24), fill=AMBER)
+    d.text((84, 563), "已完成：原理图+PCB+走线+Gerber/贴片文件  ·  下一步：打样 → 5V 实测", font=fnt(24), fill=AMBER)
     footer(d)
     return img, 4.5
 

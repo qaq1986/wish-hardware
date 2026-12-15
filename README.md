@@ -67,8 +67,9 @@ python scripts/wishctl.py status wishes/555-breath
 ```
 
 端到端实例见 [examples/led-indicator-5v](examples/led-indicator-5v/)：真的用 EasyEDA CLI / Source API 建了
-可编辑 `.eprj3`，重新打开回读网表、DRC strict=true，EPRJ Doctor 0 error/0 warning，
-官方 format.validate 0 error/3 warning；**只做到原理图，未打样、未实测**。
+可编辑 `.eprj3`（原理图 + PCB），重新打开回读网表，SCH/PCB DRC strict=true、ratlines=0，
+EPRJ Doctor 0 error/0 warning，官方 format.validate 0 error/0 warning；
+导出 Gerber + pick-and-place + BOM；**未打样、未实测**。
 概念实例见 [examples/usb-555-breathing-light](examples/usb-555-breathing-light/)（只有 spec/design，未建 .eprj3）。
 
 ## 依赖（按需）
@@ -88,7 +89,7 @@ python -m unittest discover -s tests -v
 
 ## 诚实边界
 
-- 本仓库是 **v0.2 的 skill 契约与 helper**；`led-indicator-5v` 只演示到原理图静态验证，**没有打样/实测**。
+- 本仓库是 **v0.3 的 skill 契约与 helper**；`led-indicator-5v` 已到原理图+PCB+Gerber 静态验证，**没有打样/实测**。
 - 不做市电、锂电池充电等高风险设计；小功率 USB 5V 起步。
 - 不会伪造器件参数/库存、测试结果或“已通过 DRC”。
 - 许可证：[MIT](LICENSE)
